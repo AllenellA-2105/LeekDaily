@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="robots" content="noindex,nofollow">
+<title>LeekDaily · 私人研报</title>
+<style>
+body{margin:0}
+#lock{background:radial-gradient(ellipse at 80% 5%,#203b4c,transparent 60%),#0c202d;color:#f6f3ea;display:grid;place-items:center;min-height:100vh;min-height:100svh;font:15px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+#box{width:min(416px,85vw);padding:36px 0}
+#box .mast{display:flex;align-items:center;gap:10px;border-top:1px solid #b6a178;padding-top:13px;color:#dfcba1;font-size:10px;letter-spacing:.23em}
+#box .mast span{margin-left:auto}
+#box h1{font:700 clamp(48px,13vw,76px)/1.06 Georgia,serif;letter-spacing:-.055em;margin:36px 0 12px}
+#box p{color:#bdcbd1;line-height:1.7;font-size:14px;margin:0 0 26px}
+#box input,#box button{display:block;box-sizing:border-box;width:100%;padding:14px;border-radius:5px;font-size:16px;line-height:1.4}
+#box input{background:#ffffff08;border:1px solid #7793a1;color:#fff}
+#box input:focus,#box button:focus-visible{outline:2px solid #f6dcaf;outline-offset:3px}
+#box button{font-weight:600;color:#102431;background:#e2c99d;border:none;margin-top:12px;cursor:pointer;transition:background .2s}
+#box button:hover{background:#f3e2c4}
+#box #choose{color:#e4e8e9;background:none;border:1px solid #56717e}
+#box #choose:hover{background:#ffffff0c}
+#box #status{font-size:14px;color:#ffe1ba;min-height:24px;padding-top:12px}
+#box footer{font-size:12px;color:#a4b7c1;border-top:1px solid #ffffff30;padding-top:16px;margin-top:10px;line-height:1.6}
+#relock{display:block;margin:18px auto 32px;padding:9px 20px;color:#18384a;background:none;border:1px solid #8ba1b0;border-radius:4px;font:14px sans-serif;cursor:pointer}
+</style></head><body>
+<div id="lock"><div id="box">
+<div class="mast"><svg viewBox="0 0 28 20" width="28" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 18v-6m7 6V7m7 11V9m7 9V2"/></svg> MARKET JOURNAL <span>PRIVATE</span></div>
+<h1>LeekDaily</h1><p>私人市场日报</p>
+<form id="gate" autocomplete="off">
+<input id="secret" type="password" aria-label="访问密钥" autocomplete="off" placeholder="粘贴访问密钥" maxlength="80" spellcheck="false">
+<button type="submit">解锁日报</button>
+<button id="choose" type="button">选择密钥文件</button>
+<div id="status" role="status" aria-live="polite"></div></form>
+<footer>仅在本机解密 · 刷新后重新解锁</footer>
+</div></div><input type="file" accept=".txt,text/plain" id="file" hidden>
+<div id="app"></div><button hidden id="relock" style="display:none">锁定日报</button>
+<script>
+(()=>{
+'use strict';
+const el=id=>document.getElementById(id),status=el('status'),file=el('file'),input=el('secret');
+el('choose').onclick=()=>file.click();
+file.onchange=async()=>{const f=file.files[0];file.value='';if(!f)return;
+ try{if(f.size>256)throw Error();unlock((await f.text()).trim())}catch{status.textContent='请选择访问密钥文本文件。'}};
+el('gate').onsubmit=e=>{e.preventDefault();const s=input.value.trim();input.value='';unlock(s)};
+el('relock').onclick=()=>location.replace(location.pathname);
+let busy=false;
+async function unlock(s){
+ if(busy)return;
+ if(!globalThis.crypto?.subtle||!globalThis.DecompressionStream){status.textContent='请使用新版浏览器，通过 HTTPS 打开。';return}
+ if(!/^[a-zA-Z0-9_-]{43}$/.test(s)){status.textContent='请使用完整的 43 位访问密钥。';return}
+ busy=true;status.textContent='正在解锁…';
+ try{
+ const raw=Uint8Array.from(atob(s.replaceAll('-','+').replaceAll('_','/')+'='),c=>c.charCodeAt(0));
+ const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);raw.fill(0);s='';
+ const response=await fetch('./vault.bin',{cache:'no-store',credentials:'omit',redirect:'error'});
+ if(!response.ok)throw Error();
+ const bytes=new Uint8Array(await response.arrayBuffer());
+ const clear=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.subarray(0,12)},key,bytes.subarray(12));
+ const stream=new Blob([clear]).stream().pipeThrough(new DecompressionStream('gzip'));
+ const data=await new Response(stream).json();
+ const style=document.createElement('style');style.textContent=data.css;document.head.append(style);
+ const script=document.createElement('script');script.textContent=data.js;document.head.append(script);script.remove();
+ window.openDaily(data.editions,data.logo);delete window.openDaily;
+ el('lock').remove();file.remove();el('relock').hidden=false;el('relock').style.display='block';
+ addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+ }catch(e){status.textContent=e.name==='OperationError'?'密钥不匹配或文件已损坏。':'读取失败，请检查网络并刷新重试。'}
+ finally{busy=false}
+}
+})();
+</script></body></html>
