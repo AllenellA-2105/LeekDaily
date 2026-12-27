@@ -814,26 +814,6 @@ nav a{height:66px}
 }
 body{background:var(--paper)}
 .wrap{width:min(1080px,92%)}
-.tape{background:#091326;border-bottom:1px solid #27334a}
-.marquee .movement{display:inline-block;border-radius:3px;padding:3px 6px;font:600 .8rem/1.35 ui-monospace,Menlo,monospace}
-.marquee .rise{background:#f05a531c}.marquee .fall{background:#1ec7831c}
-.exchange{padding-inline:16px}
-.exchange>span:first-child{color:#d3b775}
-.exchange time{font-weight:400;color:#a7b0be}
-.tick b{font-size:.91rem}
-.mast{position:sticky;top:0;z-index:12;background:#fcfbf7;border-bottom:1px solid #d9d4c8;box-shadow:0 2px 6px #24190105}
-.mast .header{gap:clamp(12px,2.3vw,34px);min-height:68px}
-.mast .logo,.mast .date{color:var(--ink)}
-.mast .logo{font:750 clamp(1.45rem,2.6vw,1.95rem)/1.05 Georgia,serif;white-space:nowrap;letter-spacing:-.055em}
-.mast .logo em{color:#ad3e33}
-.mast .logo span{width:38px;height:38px;background:#efe7d8}
-.mast nav{gap:0;border-radius:7px;background:#f2efe6;border:1px solid #ded9cc;padding:3px}
-.mast nav a{height:34px;white-space:nowrap;margin:0;border:0;padding:0 clamp(12px,1.55vw,25px);color:#434855;font-size:.91rem;font-weight:560}
-.mast nav a:hover,.mast .date:hover{color:var(--red)}
-.mast nav a[aria-current=page]{color:#ffe09c;background:#102039;border-radius:5px;font-weight:640;box-shadow:0 1px 3px #11152a25}
-.mast .date{font-size:.87rem;white-space:nowrap;gap:5px}
-.mast .date svg{color:#806939}
-.mast :focus-visible,.mast label:focus-within{outline-color:#b58f41}
 .jumpMenu{position:relative;padding:0;border:0}
 .jumpMenu summary{list-style:none;display:flex;align-items:center;gap:6px;font-size:.87rem;color:var(--ink);min-height:38px;white-space:nowrap}
 .jumpMenu summary::-webkit-details-marker{display:none}
@@ -933,20 +913,11 @@ tbody th:first-child,tbody td{background:#fffefa}
 footer.wrap{margin-top:24px;border-color:#bda770;color:#655d50}
 @media(min-width:761px){.toc{top:var(--scroll-room);max-height:calc(100vh - var(--scroll-room) - 12px)}}
 @media(max-width:920px){
- .mast .header{gap:12px}.mast nav a{padding:0 10px;font-size:.85rem}
- .mast .logo span{height:31px;width:31px}
- .mast .date{font-size:.8rem;gap:3px}
  .columns{gap:12px}.folio{padding:12px}
 }
 @media(max-width:760px){
  :root{--scroll-room:106px}
  .wrap{width:calc(100% - 28px)}
- .mast .header{padding:3px 0 7px;gap:2px 14px;min-height:0}
- .mast .header .logo{font-size:1.34rem;gap:4px}
- .mast .logo span{height:28px;width:28px}
- .mast nav{width:100%;gap:0;padding:2px;border-radius:6px}
- .mast nav a{height:32px;font-size:.88rem;padding:0}
- .mast .date{font-size:.77rem;gap:1px}
  .jumpMenu summary span{display:none}.jumpMenu summary{width:25px;justify-content:center}
  .asof{gap:3px}.asof small,.asof b{font-size:.73rem}
  .coverStory{margin-bottom:17px;padding:15px 14px;gap:6px}
@@ -981,9 +952,6 @@ footer.wrap{margin-top:24px;border-color:#bda770;color:#655d50}
  .folio{padding:15px}.folio h3{font-size:1.25rem}
 }
 @media(max-width:380px){
- .mast .header{column-gap:7px}.mast .header .logo{font-size:1.16rem}
- .mast .logo span{height:24px;width:24px}
- .mast .date{font-size:.72rem}.jumpMenu summary{width:19px}
  .deskCard h3{font-size:.82rem}
  .deskCard.strategy{display:grid}.deskCard.strategy h3{display:flex;gap:5px}.deskCard.strategy h3 small{margin-left:auto}
  .tracktitle h2{font-size:1.05rem}.tracktitle select{font-size:.78rem}
@@ -1003,14 +971,9 @@ footer.wrap{margin-top:24px;border-color:#bda770;color:#655d50}
 @media(max-width:390px){.featureNav{padding-inline:6px;gap:4px}.featureNav a,.featureNav button{font-size:.83rem}}
 
 /* Issue masthead and weekly archive */
-.mast .header{gap:clamp(10px,1.5vw,24px)}
-.mast nav a{padding:0 clamp(8px,1vw,16px)}
 .archiveButton,.archiveHead,.archiveHead button,.archive summary,.magDialog button{display:flex;align-items:center}
 .archiveButton{gap:5px;color:var(--ink);white-space:nowrap;font-size:.86rem;font-weight:600;min-height:42px}
 .archiveButton svg{color:var(--brass)}
-.editionTag{margin-left:auto;background:#f3efe5;border:1px solid #e3ddce;border-left:3px solid #b18a41;border-radius:4px;white-space:nowrap;line-height:1.45;padding:5px 10px;color:var(--ink)}
-.editionTag b{display:block;font-size:.86rem;letter-spacing:.02em}
-.editionTag small{display:block;font-size:.74rem;color:#62594c}
 .magazineMain{padding-top:18px}
 body:has(dialog[open]){overflow:hidden}
 .archive,.magDialog{border:0;padding:0;color:var(--ink);background:var(--paper);overscroll-behavior:contain}
@@ -1080,32 +1043,80 @@ body:has(dialog[open]){overflow:hidden}
  .magButton:hover{transform:rotate(0) scale(1.035)}
  .shelfGrid a:hover .magazine{transform:translateY(-2px)}
 }
-@media(min-width:761px) and (max-width:960px){
- .mast nav a{font-size:.82rem;padding-inline:8px}
- .mast .header{gap:9px}.mast .logo{font-size:1.29rem;gap:4px}
- .archiveButton span,.jumpMenu summary span{display:none}
- .editionTag{padding:4px 7px}.editionTag small{font-size:.7rem}
-}
 @media(max-width:760px){
  .magazineMain{padding-top:11px}
- .mast .header{gap:4px 9px;padding-top:7px}
- .mast nav a{font-size:.82rem;flex:1;padding:0;justify-content:center;min-height:34px}
- .mast nav a:first-child{flex:1.28}
- .archiveButton{flex-direction:column;justify-content:center;gap:1px;min-width:36px;line-height:1.2;font-size:.65rem}
- .mast .header .logo{font-size:1.25rem}
- .editionTag{padding:3px 6px}.editionTag b{font-size:.74rem}.editionTag small{font-size:.65rem}
  .magButton{width:clamp(66px,20vw,92px)}
  .archive>div{padding-inline:14px}.shelfGrid{gap:13px}
  .archive summary{font-size:.85rem}
 }
-@media(max-width:410px){
- .mast .logo span{display:none}
- .mast .header .logo{font-size:1.15rem}
- .mast .header{column-gap:5px}
+
+
+/* Keep the supplied 2x nameplate at native size. Only its title and faces
+   occupy this viewport. The quote line below it comes from the active issue. */
+.nameplate{
+ --art-width:min(196vw,745px);--tape-h:40px;
+ background:repeating-linear-gradient(90deg,transparent 0 60px,#d4b66708 60px 61px) center/122px 100%,#070e1d;
+ color:#f8f2e7;padding-bottom:3px
 }
-@media(max-width:360px){
- .mast nav a{font-size:.75rem}
- .mast .header .logo{font-size:1.02rem}
- .editionTag small{font-size:.6rem}
- .archiveButton span{display:none}.archiveButton{min-width:23px}
+.nameplateHome{display:block;overflow:hidden;position:relative}
+.nameplateHome:focus-visible{outline:2px solid #dabb68;outline-offset:-3px}
+.nameplateArt{
+ position:relative;width:var(--art-width);aspect-ratio:1490/534;left:50%;transform:translateX(-50%);
+ mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent)
+}
+.nameplateArt img{position:absolute;left:0;top:-2.2472%;width:100%;height:auto;max-width:none}
+.moodPointer{position:absolute;top:95%;transform:translateX(-50%);width:3.2%;height:2px;border-radius:1px;background:#e2bc5b;box-shadow:0 0 7px #e6bf5770}
+.nameplate .tape{background:none;border:0;line-height:1.35}
+.tapeSpace,.nameplate .ribbon{height:var(--tape-h)}
+.nameplate .ribbon{width:min(94%,1240px);margin:auto;position:relative;border-block:1px solid #b5944847}
+.nameplate .markets{mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent)}
+.nameplate .exchange{padding:0;gap:0;border:0}
+.nameplate .exchange:after{content:"";display:block;width:2px;height:2px;background:#b798465e;margin:0 32px;border-radius:100%}
+.nameplate .exchange .tick{font:400 12px/1.4 "PingFang SC","Microsoft Yahei",sans-serif;letter-spacing:.04em;gap:9px;color:#aaaeb6}
+.nameplate .exchange b,.nameplate .exchange strong{font:500 13px/1.35 ui-monospace,Menlo,monospace;color:#e1dfd9;letter-spacing:.03em}
+.nameplate .exchange .up{color:#ff7972}
+.nameplate .exchange .down{color:#69d7b9}
+.nameplate .tapeActions{position:absolute;right:0;border:0;padding:0;color:#e5cb8d;background:#070e1d;box-shadow:-10px 0 10px #070e1d}
+.nameplate .tapeActions button{height:calc(var(--tape-h) - 2px);width:32px}
+@media(hover:hover) and (pointer:fine){
+ .nameplate .tapeActions{opacity:0}
+ .nameplate .ribbon:hover .tapeActions,.nameplate .tapeActions:focus-within,.nameplate .tapeActions:has([aria-expanded=true]){opacity:1}
+}
+@media(hover:none),(pointer:coarse){.nameplate .markets{margin-right:60px}}
+.mast{position:sticky;top:0;z-index:12;background:#fcf8eb;border:0;border-bottom:2px solid var(--ink);box-shadow:0 2px 6px #24190109}
+.mast .header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:0;padding:0;min-height:59px;position:relative}
+.mast .archiveButton{grid-area:1/1;justify-self:start;font-size:.91rem;gap:7px}
+.mast .archiveButton span,.mast .jumpMenu summary span{display:inline}
+.mast nav{grid-area:1/2;display:flex;gap:clamp(22px,3vw,56px);padding:0;border:0;background:none}
+.mast nav a{padding:0;margin:0;border:0;white-space:nowrap;color:#13233a;font-size:1rem;line-height:1.3;height:54px;font-weight:600;position:relative}
+.mast nav a[aria-current=page],.mast nav a:hover{color:#a83022}
+.mast nav a[aria-current=page]{font-weight:750}
+.mast nav a[aria-current=page]:before{content:"";height:7px;width:7px;position:absolute;left:-14px;top:calc(50% - 3.5px);background:currentColor;transform:rotate(45deg)}
+.mast .editionTag{grid-area:1/3;justify-self:end;line-height:1.55;text-align:right;white-space:nowrap;color:var(--ink)}
+.mast .header:has(.jumpMenu) .editionTag{margin-right:78px}
+.mast .editionTag b,.mast .editionTag small{display:block}
+.mast .editionTag b{font-size:.82rem;letter-spacing:.02em}
+.mast .editionTag small{color:#6b6458;font-size:.71rem}
+.mast .jumpMenu{grid-area:1/3;justify-self:end}
+.mast .jumpMenu summary{width:auto;gap:5px}
+@media(min-width:761px) and (max-width:920px){
+ .mast nav{gap:20px}.mast nav a{font-size:.88rem}
+ .mast .header:has(.jumpMenu) .editionTag{margin-right:44px}
+ .mast .jumpMenu summary span{display:none}
+ .mast .jumpMenu summary{min-width:36px;justify-content:center}
+}
+@media(max-width:760px){
+ .nameplate{--tape-h:40px}
+ .nameplate .exchange:after{margin:0 20px}
+ .nameplate .exchange .tick{font-size:12px;gap:6px}
+ .nameplate .exchange b,.nameplate .exchange strong{font-size:12px}
+ .mast .header{grid-template-columns:auto 1fr auto;grid-template-rows:45px 42px;min-height:0}
+ .mast .archiveButton,.mast .jumpMenu summary{font-size:.76rem;gap:3px;min-height:42px;flex-direction:row}
+ .mast .archiveButton svg,.mast .jumpMenu svg{width:16px}
+ .mast .header .editionTag,.mast .header:has(.jumpMenu) .editionTag{grid-area:1/2;margin:0;justify-self:center;text-align:center;line-height:1.35}
+ .mast .editionTag b{font-size:.77rem}
+ .mast .editionTag small{font-size:.68rem}
+ .mast nav{grid-area:2/1/3/4;gap:0;width:100%;justify-content:space-between;border-top:1px solid #d8cdb2}
+ .mast nav a{flex:none;height:41px;font-size:clamp(.76rem,3.55vw,.92rem);padding-left:10px;justify-content:center}
+ .mast nav a[aria-current=page]:before{width:5px;height:5px;left:0;top:calc(50% - 2.5px)}
 }
