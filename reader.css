@@ -259,16 +259,37 @@ nav a{height:66px}
 .rulebook span[aria-current=true]{color:var(--gold);box-shadow:inset 0 -2px var(--gold)}
 .pulse{display:grid;grid-template-columns:52% 1fr;background:#16374f;border-top:1px solid var(--rule);padding:14px 0}
 .counts,.amount{padding:0 var(--pad)}
-.splitcount,.advance,.amount{display:flex;justify-content:space-between;align-items:baseline;gap:5px}
+.splitcount,.advance,.priorBreadth,.volumeHead{display:flex;justify-content:space-between;align-items:baseline;gap:5px}
 .splitcount span:first-child{color:#ffa08f}.splitcount span:last-child{color:#7ae0c1}
-.splitcount b,.amount>b{font:650 clamp(1.6rem,2.35vw,2rem)/1.2 Arial,sans-serif;letter-spacing:-.02em}
+.splitcount b{font:650 clamp(1.6rem,2.35vw,2rem)/1.2 Arial,sans-serif;letter-spacing:-.02em}
 .strip{height:9px;position:relative;background:#62c6ad;margin:7px 0 9px}
 .strip i{display:block;height:100%;background:#ff8878;transform-origin:left}
-.strip em{position:absolute;top:-3px;bottom:-3px;width:2px;background:white;box-shadow:0 0 0 1px #17384d55}
-.advance{font-size:.83rem;flex-wrap:wrap}.advance b{font-weight:500;color:white}
-.amount{border-left:1px solid var(--rule);flex-wrap:wrap;align-content:center}
-.amount>b{font-family:inherit;font-weight:600}
-.amount small{width:100%;text-align:right;font-size:.86rem}
+.counts{display:flex;flex-direction:column;justify-content:center}
+.splitcount time{color:var(--mist);font-size:.82rem}
+.advance,.priorBreadth{font-size:.86rem;flex-wrap:wrap;color:var(--mist)}
+.advance b{font-weight:550;color:white}
+.priorBreadth{padding-top:9px;margin-top:9px;border-top:1px solid var(--rule);font-size:.82rem}
+.priorBreadth b{font-weight:500}
+.amount{border-left:1px solid var(--rule);display:grid;align-content:center;gap:6px;min-width:0}
+.volumeHead{flex-wrap:wrap;font-size:.95rem}
+.volumeHead b{font-size:clamp(1.24rem,2.05vw,1.65rem);line-height:1.2;white-space:nowrap}
+.volumeHead small{font-size:.8rem}
+.volumeBars{display:flex;position:relative;line-height:1.2;--plot:50px;--label:18px}
+.volumeBars a{flex:1;display:grid;text-align:center;font-size:.77rem;grid-template-rows:var(--label) var(--plot) var(--label);color:#dfebf3;min-width:0}
+.volumeBars b{font-weight:500}
+.volumeBars time{align-self:end;color:var(--mist)}
+.volumeBars a span{display:flex;align-items:end;justify-content:center;border-bottom:1px solid #7790a3}
+.volumeBars a i{display:block;width:58%;max-width:56px;background:#83aec9;border-radius:2px 2px 0 0}
+.volumeBars .recentBar i{background:var(--gold)}
+.volumeBars .recentBar b,.volumeBars .recentBar time{color:var(--gold);font-weight:650}
+.volumeBars a:hover i,.volumeBars a:focus-visible i{background:white}
+.volumeBars a:hover b,.middayKey:hover span{text-decoration:underline;text-underline-offset:2px}
+.amount a:focus-visible{outline-color:var(--gold)}
+.middayScale{position:absolute;inset:var(--label) 0 calc(var(--label) + 1px);pointer-events:none}
+.middayScale i,.middayKey i{display:block;height:2px;background:repeating-linear-gradient(90deg,#fff 0 6px,transparent 6px 9px);filter:drop-shadow(0 1px 1px #102c42)}
+.middayScale i{position:absolute;left:0;right:0;transform:translateY(1px)}
+.middayKey,.middayKey:hover{display:flex;align-items:center;color:white;font-size:.8rem;gap:6px}
+.middayKey i{width:24px}.middayKey span+span{margin-left:auto;color:var(--mist)}
 .monitorhead,.authorsfilter,.refline,.refline a,.alerts h2,.issueTitle article{display:flex;align-items:center}
 .monitorhead{justify-content:space-between}
 .issueTitle h1,.chapter h2,.monitor h2,.alerts h2,.reader h1,.catalog h1{font-family:var(--serif);font-weight:750}
@@ -295,7 +316,7 @@ nav a{height:66px}
  .frontpage{--pad:15px}
  .playbook{grid-template-columns:24% 28% 1fr}
  .tick,.tick strong,.advance{font-size:.79rem}
- .amount>b{font-size:1.4rem}
+ .volumeHead{font-size:.83rem}.volumeHead b{font-size:1.08rem}.volumeHead small{font-size:.73rem}
 }
 @media(max-width:760px){
  .ribbon{padding:5px 0}
@@ -322,9 +343,9 @@ nav a{height:66px}
  .counts{margin-bottom:9px}
  .splitcount,.amount{font-size:.86rem}.splitcount b{font-size:1.4rem}
  .strip{height:7px}
- .advance{font-size:.765rem}
+ .advance,.priorBreadth,.splitcount time{font-size:.765rem}.priorBreadth{padding-top:6px;margin-top:6px}
  .amount{padding-top:8px;border:0;border-top:1px solid var(--rule)}
- .amount>b{font-size:1.15rem}
+ .volumeBars{--plot:44px}.volumeBars a,.middayKey{font-size:.745rem}.volumeHead b{font-size:1.1rem}
  .amount small{width:auto;font-size:.76rem}
  .rulebook>div{display:grid}.rulebook span{grid-template-columns:1fr 2fr 1fr}
 }
@@ -339,8 +360,8 @@ nav a{height:66px}
  .frontpage{--pad:10px}
  .moodDial{width:52px;right:9px}
  .exposure small{font-size:.72rem}
- .advance,.amount small{font-size:.7rem}
- .amount>b{font-size:1rem}
+ .advance,.amount small,.priorBreadth,.volumeBars a,.middayKey,.splitcount time{font-size:.69rem}
+ .volumeHead{font-size:.75rem}.volumeHead b{font-size:.96rem}.middayKey i{width:15px}
  .exchange+.exchange{padding-left:4px}
  .exchange time{font-size:.63rem}.exchange>div:first-child{font-size:.69rem}
  .slot .tick b{font-size:.85rem}
