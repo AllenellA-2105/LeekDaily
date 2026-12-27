@@ -966,3 +966,15 @@ footer.wrap{margin-top:24px;border-color:#bda770;color:#655d50}
  .tracktitle h2{font-size:1.05rem}.tracktitle select{font-size:.78rem}
  .asof small,.asof b{font-size:.69rem}
 }
+
+/* Companion HTML edition in the author's column */
+.featureNav,.featureNav a,.featureNav button,.featureJump{display:flex;align-items:center;justify-content:center}
+.featureNav{padding:0 12px;background:#f4f0e5;border-bottom:1px solid #d9d4c4;gap:10px}
+.featureNav a,.featureNav button,.featureJump{gap:6px;min-height:45px;font-size:.89rem;font-weight:600;white-space:nowrap}
+.featureNav a,.featureNav button{flex:1;color:var(--ink);border-bottom:2px solid transparent}
+.featureNav a:first-child,.featureNav button[aria-pressed=true],.featureJump{color:#096153;border-color:#096153}
+.featureNav a:hover,.featureNav button:hover:enabled{color:var(--red)}
+.featureNav svg{flex:none}
+.featureDoc{display:block;width:100%;border:0;height:65vh;background:white}
+.featureJump{justify-content:flex-start;margin:8px 0}
+@media(max-width:390px){.featureNav{padding-inline:6px;gap:4px}.featureNav a,.featureNav button{font-size:.83rem}}
