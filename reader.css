@@ -1248,3 +1248,107 @@ figure.leadPlot{height:auto;background:transparent;overflow:visible;margin:0}
 .reportPager button{min-height:40px}
 .tradeTerms footer a:hover,.eventTrail a:hover{text-decoration:underline}
 @media print{.journal .anchor[hidden]{display:block}.reportPager,.liveWatch{display:none}}
+
+/* Research page */
+.mast nav{gap:clamp(17px,2.2vw,38px)}
+.tradePage{padding:12px 0 26px;color:var(--ink)}
+.planTop{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:5%;padding:19px 0 28px}
+.planTop h1{font:800 clamp(1.55rem,2.25vw,2rem)/1.4 var(--serif);margin:7px 0}
+.planTop>div>small{color:var(--brass);font-weight:600}
+.planTop p,.amBrief p,.pickBody p,.scoreKey p{font-size:.96rem;line-height:1.76;color:#394453;text-wrap:pretty}
+.dailyLog{padding:2px 0 0 6%;border-left:1px solid #ccc7b9}
+.dailyLog h2{font:700 1.05rem/1.5 var(--serif)}
+.dayStrip{display:flex;gap:12px;margin:11px 0 6px}
+.dayStrip div{flex:1;position:relative;border-top:2px solid #c9c3b6;padding:8px 0}
+.dayStrip div:last-child{border-color:var(--red)}
+.dayStrip time,.dayStrip span,.dayStrip small{display:block;font-size:.85rem}
+.dayStrip time{font:600 .85rem/1.6 Menlo,monospace;color:var(--brass)}
+.dayStrip span{font-weight:650}
+.dailyLog p{font-size:.85rem;line-height:1.5;color:var(--dim)}
+.dailySheet,.scoreKey,.rankRow,.pickHistory{border:0;padding:0;margin:0}
+.tradePage summary{list-style:none}
+.tradePage summary::-webkit-details-marker{display:none}
+.dailySheet summary,.scoreKey summary{display:flex;align-items:center;gap:6px;color:#294f6b;font-weight:550;font-size:.89rem;min-height:32px}
+.dailySheet>div{padding:10px 0;border-top:1px solid var(--line);font-size:.89rem}
+.dailySheet>div>div{display:grid;grid-template-columns:52px 1fr;padding:4px 0}
+.dailySheet span{grid-column:2;color:var(--dim)}
+.tradePage>.rubric{align-items:center;position:relative;display:flex;flex-wrap:wrap;gap:10px}
+.tradePage .scoreKey[open]{width:100%}
+.scoreKey[open] summary{position:absolute;right:0;top:0}
+.scoreKey>div{padding:16px 22px;background:#fffefa;display:grid;grid-template-columns:1fr 1fr;gap:10px 24px}
+.scoreKey>div h3,.scoreKey>div p:first-of-type{grid-column:1/-1}
+.scoreKey p{font-size:.9rem}
+.pickLists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;align-items:start}
+.pickList{background:#fffefa;border:1px solid var(--line)}
+.pickList h3{display:flex;align-items:center;justify-content:space-between;background:#182f48;color:#fff;padding:9px 18px;font:700 1rem/1.55 var(--serif)}
+.pickList h3 small{font:500 .83rem/1.5 system-ui;color:#f3e4c3;margin-right:23px}
+.rankRow+.rankRow{border-top:1px solid var(--line)}
+.rankRow summary{display:grid;grid-template-columns:24px minmax(0,1fr) 5.8em 4.1em 15px;align-items:center;gap:4px 8px;padding:13px 16px;font-size:.92rem}
+.rankNum{font:italic 1.04rem Georgia;color:#927038}
+.rankName{min-width:0}
+.rankName b{font-size:1.05rem;line-height:1.45}
+.rankName small,.rankScore small{display:block;font:450 .78rem/1.5 system-ui;margin-top:2px}
+.rankStatus{text-align:center;color:#825d20;font-weight:650}
+.rankScore{text-align:right;font:700 1.24rem/1.16 Georgia,serif;font-variant-numeric:lining-nums tabular-nums}
+.rankNote{grid-column:2/-1;color:#4a5562;line-height:1.5;font-size:.9rem}
+.rankRow[open] summary,.rankRow summary:hover{background:#f2eee3;color:var(--ink)}
+.rankRow[open] summary svg,.dailySheet[open] summary svg,.scoreKey[open] summary svg{transform:rotate(180deg)}
+.pickBody{padding:15px 20px 18px;border-left:3px solid #b19655}
+.pickQuote,.modelNote{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;color:var(--dim);font-size:.83rem}
+.pickQuote{margin-bottom:9px}.pickQuote small{font-size:.82rem}
+.conditions{padding:11px 14px;background:#f4f5f3;margin:12px 0 17px}
+.conditions b{color:var(--red);padding-right:10px}.conditions p+p{margin-top:8px}.conditions p+p b{color:var(--green)}
+.pickBody h4{font-size:.98rem;margin:14px 0 6px}
+.whyScore{display:grid;grid-template-columns:5em 1fr 6em;gap:2px 12px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:.87rem}
+.whyScore>span{background:#e2e5e4;height:6px}
+.whyScore i{display:block;background:#345c77;height:100%}
+.whyScore strong{text-align:right}.whyScore p{grid-column:1/-1;font-size:.85rem}
+.pickSources{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:.84rem;padding-top:12px;color:#295572;border-top:1px solid var(--line);margin-top:10px}
+.pickHistory summary{font-size:.86rem;padding:6px 0;color:#295572}
+.modelNote{margin:10px 0 27px}
+.amBrief{margin-top:24px}
+.amBrief article{display:grid;grid-template-columns:1fr 1fr 2fr;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);align-items:center}
+.amBrief a small{display:block;font-size:.8rem}
+.amBrief strong{color:#845f24;font-size:.9rem}
+.bookSwitch{display:none}
+@media(min-width:761px) and (max-width:1050px){
+ .mast .header{grid-template-columns:auto 1fr auto}
+ .mast nav{justify-self:center;gap:17px}
+ .mast nav a{font-size:.87rem}
+ .mast .archiveButton{font-size:.79rem}
+ .mast .header:has(.jumpMenu) .editionTag{margin-right:36px}
+ .mast .jumpMenu summary span{display:none}
+ .mast nav a[aria-current=page]:before{left:-10px;width:5px;height:5px}
+ .pickLists{gap:12px}.rankRow summary{grid-template-columns:19px minmax(0,1fr) 5em 3.4em 15px;padding:12px 8px;gap:5px}
+ .rankName b{font-size:.92rem}
+}
+@media(max-width:760px){
+ .mast nav{gap:0}.mast nav a{font-size:clamp(.72rem,3.24vw,.91rem);padding:0 1px}
+ .mast nav a[aria-current=page]:before{height:2px;width:100%;left:0;top:auto;bottom:0;transform:none}
+ .tradePage{padding-top:0}
+ .planTop{display:block;padding:12px 0 18px}
+ .dailyLog{margin-top:16px;padding:10px 0 0;border:0;border-top:1px solid var(--line)}
+ .dayStrip{gap:6px;margin-top:7px}
+ .dayStrip time,.dayStrip span,.dayStrip small{font-size:.76rem}
+ .pickLists{display:block}
+ .pickList[data-selected=false],.pickList h3{display:none}
+ .bookSwitch{display:flex}
+ .bookSwitch button{flex:1;background:#e8e5dd;min-height:40px;font-size:.91rem;font-weight:600}
+ .bookSwitch button[aria-pressed=true]{color:white;background:#182f48}
+ .rankRow summary{grid-template-columns:19px minmax(0,1fr) auto 3.5em 13px;gap:6px;padding:12px 8px;font-size:.82rem}
+ .rankName b,.rankScore{font-size:.95rem}.rankName small{font-size:.73rem}
+ .rankNote{font-size:.85rem}
+ .pickBody{padding:12px}.conditions{padding:10px}
+ .pickBody p{font-size:.9rem}
+ .amBrief article{display:block}.amBrief strong{display:block;margin:5px 0}
+ .scoreKey>div{display:block;padding:13px}.scoreKey p{margin-top:9px}
+}
+.tradePage{scroll-margin-top:var(--scroll-room)}
+.rankRow summary{color:var(--ink)}
+.pickCues{display:grid;gap:5px}
+.pickCues a{display:flex;justify-content:space-between;gap:8px;font-size:.84rem;color:#375773;border-bottom:1px dotted var(--line);padding:4px 0}
+.pickCues b{text-align:right;font-weight:550;max-width:58%}
+.preopen{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:14px 0;margin-bottom:22px;border-block:1px solid var(--line)}
+.preopen a{display:grid;align-content:start;gap:6px;font-size:.92rem}
+.preopen b{font-size:1rem;color:var(--brass)}
+@media(max-width:760px){.preopen{grid-template-columns:1fr;gap:12px}.preopen a{gap:3px}}
