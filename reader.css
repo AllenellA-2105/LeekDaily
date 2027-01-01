@@ -1567,3 +1567,426 @@ figure.leadPlot{height:auto;background:transparent;overflow:visible;margin:0}
 }
 .pf .pfNote{font-size:.94rem;margin:12px 0}.pfNote small{display:inline-block;margin-left:8px}
 .pf label:focus-within{outline:0}
+
+/* LeekDaily · screen edition */
+:root{
+ --ui:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft Yahei",sans-serif;
+ --paper:#f5f7fa;--ink:#192233;--text:#283346;--dim:#697587;--line:#e6eaf0;--night:#1a263c;
+ --brass:#bc5319;--red:#de501b;--green:#00866e;--orange:#ff6826;--soft:#fff1e8;--pale:#fff3ea;
+ --serif:var(--ui);--scroll-room:90px;--radius:20px;
+}
+body{background:var(--paper);font-family:var(--ui);-webkit-font-smoothing:antialiased}
+.wrap{width:min(1200px,92%)}
+button,a,summary{transition:color .15s,background-color .15s,border-color .15s}
+:where(.pxMast,.pxPage,.pxMeta) :focus-visible{outline:2px solid #ff8148;outline-offset:3px}
+.pxMast{background:#fff;border:0;box-shadow:0 1px 0 var(--line)}
+.pxMast .header{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;flex-wrap:nowrap}
+.pxBrand,.pxTools,.pxMast .archiveButton,.pxMast .jumpMenu summary{display:flex;gap:10px;align-items:center}
+.pxBrand{font:bold 25px/1 Arial,var(--ui);letter-spacing:-1.2px;color:var(--ink)}
+.pxBrand span{color:#ff6724}
+.pxMast nav,.pxMast nav:has(a:nth-child(6)){gap:clamp(20px,2.4vw,38px);border:0;flex-wrap:nowrap}
+.pxMast nav a,.pxMast nav:has(a:nth-child(6)) a{font:550 .96rem/1.25 var(--ui);color:#505968;height:72px;display:flex;align-items:center;padding:0;border:0}
+.pxMast nav a[aria-current=page],.pxMast nav a:hover{color:#ef5d1d;font-weight:650}
+.pxMast nav a[aria-current=page]:before,.pxMast nav:has(a:nth-child(6)) a[aria-current=page]:before{inset:auto 0 0;transform:none;width:100%;height:3px;border-radius:4px 4px 0 0;background:var(--orange)}
+.pxTools{flex-shrink:0}
+.pxMast .archiveButton,.pxMast .jumpMenu summary{font-size:.855rem;font-weight:560;line-height:1;min-height:38px;gap:8px;border:1px solid var(--line);border-radius:11px;padding:0 12px;color:#354052;background:#fff}
+.pxMast .header:has(nav a:nth-child(6)) .archiveButton span{display:inline}
+.pxMast .jumpMenu{margin:0;border:0;padding:0}
+.pxMast .jumpMenu summary{width:38px;justify-content:center;padding:0;min-width:0}
+.pxMast .jumpMenu summary span{display:none}
+.pxMast .jumpMenu>div{background:white;border:1px solid var(--line);border-radius:14px;z-index:10}
+.pxMast .archiveButton:hover,.pxMast .jumpMenu summary:hover{background:var(--soft);color:var(--red)}
+.pxTape.nameplate{background:#fff;padding:0;border-block:1px solid var(--line);--tape-h:41px}
+.pxTape.nameplate .ribbon{border:0;width:min(1200px,92%)}
+.pxTape .exchange .tick,.pxTape .exchange b,.pxTape .exchange strong{font:550 13px/1.4 var(--ui);color:#697587;letter-spacing:0}
+.pxTape.nameplate .exchange b{font-weight:620;color:var(--ink)}
+.pxTape.nameplate .exchange .up,.movement.rise{color:var(--red)}
+.pxTape.nameplate .exchange .down,.movement.fall{color:var(--green)}
+.pxTape .exchange:after{height:12px;width:1px;margin:0 25px;background:var(--line)}
+.pxTape.nameplate .tapeActions{background:#fff;box-shadow:-12px 0 14px white;opacity:1;color:var(--dim)}
+.pxTape .tapeActions button:hover:enabled{color:var(--red)}
+.pxTape .markets{mask-image:linear-gradient(to left,transparent,#000 3%);margin-right:70px}
+.pxMeta{display:flex;align-items:center;gap:16px;padding:23px 1px 15px;color:var(--ink)}
+.pxMeta span{font-size:1.44rem;font-weight:700;letter-spacing:-.04em}
+.pxMeta small{font-size:.82rem;color:var(--dim)}
+.pxMeta small:before{content:'';width:7px;height:7px;display:inline-block;vertical-align:2px;background:#18b493;box-shadow:0 0 0 4px #18b49319;border-radius:50%;margin-right:9px}
+.magazineMain{padding-top:0}
+.marketdesk .cover{padding:0 0 20px}
+.pxPage{display:flex;flex-direction:column;gap:18px}
+.pxGrid{display:grid;grid-template-columns:minmax(0,2.04fr) minmax(314px,1fr);gap:18px;align-items:stretch}
+.pxCard,.pxFold,.deskCard,.decisions,.column,.casebody,.tracker .cluster,.reader,.issueTitle article,.planTop,.pickList,.headlines>a,.wire>a,.pfPanel,.pfIntro,.pfGate,.pfStock,.pfRecord,.pfCompare,.rvTop,.rvPlans,.rvFollow,.rvNext,.ledger,.rvRoles{
+ min-width:0;border-radius:var(--radius);background:#fff;border:1px solid #e9edf3;box-shadow:0 3px 9px #26375303,0 9px 28px #26375303
+}
+.pxCard{padding:22px 25px}
+.pxFlex,.pxCard h2,.pxCard button,.pxCard a,.pxLegend,.pxLegend>span,.pxValue,.pxRange,.pxInstrument,.pxSelect,.pxTopic,.pxLinks,.pxBand,.pxSegments,.pxVolume,.pxMini,.pxStory summary,.pxPosition summary,.pxFold>summary{display:flex;align-items:center;gap:8px}
+.pxFlex{justify-content:space-between}
+.pxCard h2,.pxTopic{color:var(--ink);font-weight:650;letter-spacing:-.02em;font-size:1.06rem}
+.pxCard h2 svg,.pxTopic svg{color:var(--orange);stroke-width:2.35}
+.pxCard button,.pxCard a,.pxCard summary,.pxCard small{color:var(--dim);font-size:.83rem;line-height:1.5}
+.pxCard a,.pxCard button{gap:4px}
+.pxCard a:hover,.pxCard button:hover,.pxCard summary:hover,.pxSelect:hover{color:var(--red)}
+.pxCard details{border:0;margin:0;padding:0}
+.pxCard summary,.pxFold>summary{list-style:none}
+.pxCard summary::-webkit-details-marker,.pxFold>summary::-webkit-details-marker{display:none}
+.pxCard details[open]>summary svg,.pxFold[open]>summary svg{transform:rotate(180deg)}
+.pxCard details p{margin:10px 0;font:400 .9rem/1.8 var(--ui);color:#566174}
+.pxIndex{display:flex;flex-direction:column}
+.pxRange{background:#f4f6f9;padding:4px;border-radius:10px;gap:2px}
+.pxRange button{min-height:28px;padding:0 12px;font-size:.8rem;border-radius:7px;justify-content:center;font-weight:550}
+.pxRange button[aria-pressed=true]{background:#fff;box-shadow:0 1px 5px #131e3420;color:var(--red)}
+.pxSelect{position:relative;cursor:pointer;font-weight:650;gap:4px;font-size:1.15rem;white-space:nowrap}
+.pxSelect select{opacity:0;position:absolute;inset:0;cursor:pointer;width:100%;height:100%}
+.pxInstrument small{font-size:.75rem;letter-spacing:.025em;color:#8993a1}
+.pxValue{gap:12px;margin:7px 0 14px}
+.pxValue strong{font:650 clamp(2rem,3.1vw,2.65rem)/1.15 var(--ui);letter-spacing:-.045em}
+.pxValue b{font-weight:620;color:#e64e10;background:#fff1e8;font-size:.95rem;border-radius:8px;padding:4px 9px}
+.pxCard .pxNegative{color:var(--green)}
+.pxValue .pxNegative{background:#e1f8ef}
+.pxGraph{position:relative;flex:1;display:flex;align-items:center;margin:0 -2px}
+.pxGraph svg{display:block;width:100%;overflow:visible;touch-action:pan-y;cursor:crosshair}
+.pxGraph text,.pxGauge text{font:500 11.5px var(--ui);fill:#828e9f}
+.pxTooltip{position:absolute;top:10px;filter:drop-shadow(0 4px 10px #2130471f);background:#202938f5;border-radius:12px;font-size:.8rem;padding:10px 14px;line-height:1.8;color:#fff;width:174px;pointer-events:none}
+.pxTooltip time{color:#d7deec;font-size:.755rem}
+.pxTooltip div{display:flex;justify-content:space-between}
+.pxTooltip div:first-of-type b{color:#ffab7f}
+.pxLegend{gap:24px;flex-wrap:wrap;margin-top:18px;font-size:.835rem;color:#5b6779}
+.pxLegend>span{gap:6px}.pxLegend i{display:block;width:18px;height:0;border-top:3px solid var(--orange);border-radius:2px}
+.pxLegend .pxDash{border-top:2px dashed #9099a9}
+.pxLegend b{color:var(--ink);font-weight:600}
+.pxLegend .pxSelect{font-size:inherit;font-weight:500}
+.pxLegend details{margin-left:auto;position:relative}
+.pxLegend summary{border-bottom:1px dotted #b0b7c3;font-size:.75rem}
+.pxLegend details div{position:absolute;right:0;bottom:25px;width:210px;padding:12px;background:white;border-radius:12px;box-shadow:0 2px 20px #1824341c;line-height:1.6;z-index:2}
+.pxVital{display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.pxGauge{position:relative;width:min(86%,265px);margin:0 auto;text-align:center}
+.pxGauge svg{display:block;width:100%;overflow:visible}
+.pxGauge text{text-anchor:middle}
+.pxGauge div{position:absolute;bottom:4%;width:100%;display:grid;justify-items:center;gap:5px}
+.pxGauge strong{font-size:2.36rem;font-weight:680;line-height:1.15;letter-spacing:-.045em}
+.pxGauge span{font-size:.94rem;font-weight:650;color:var(--red)}
+.pxRangeBar{padding:8px 0 22px;border-bottom:1px solid var(--line)}
+.pxRangeBar span{color:var(--red);font-size:.82rem}
+.pxRangeBar span+span{color:var(--green)}
+.pxRangeBar b{font-size:1rem;font-weight:650}
+.pxSplit{overflow:hidden;height:9px;border-radius:6px;background:#18b399;margin-top:10px}
+.pxSplit i{display:block;height:100%;background:#ff7042;transform:skew(-26deg);border-right:3px solid white;margin-left:-3px}
+.pxCard .pxVolume{display:flex;justify-content:space-between;text-align:left;gap:12px}
+.pxVolume small{display:block;margin-bottom:4px}
+.pxVolume strong{font-size:1.3rem;letter-spacing:-.04em;color:var(--ink);margin-right:10px;white-space:nowrap}
+.pxVolume em{font-style:normal;font-size:.8rem;color:var(--red);white-space:nowrap}
+.pxMini{align-items:end;gap:5px;height:41px}
+.pxMini i{width:10px;border-radius:4px 4px 2px 2px;background:#ffd7bb}
+.pxMini i:last-child{background:var(--orange)}
+.pxStory{display:grid;grid-template-columns:170px 1fr;gap:22px;padding:17px;align-items:center}
+.pxStory.pxNoCover{grid-template-columns:1fr;padding:24px}
+.pxStory .magButton{width:100%;transform:none;box-shadow:none;min-height:0;margin:0}
+.pxStory .magButton .magazine{display:block;border:0;background:transparent;border-radius:13px;overflow:hidden;box-shadow:none;width:100%;aspect-ratio:1;outline:0;padding:0}
+.pxStory .magButton .magTop,.pxStory .magButton .magFoot{display:none}
+.pxStory .magButton .magazine img{width:100%;height:100%;object-fit:cover;border:0;display:block;transition:transform .35s}
+.pxStory .magButton:hover img{transform:scale(1.035)}
+.pxTopic{font-size:.95rem}
+.pxTopic span{color:var(--dim);font-weight:450;font-size:.8rem;border-left:1px solid var(--line);margin-left:6px;padding-left:14px}
+.pxStory h1{font:670 clamp(1.15rem,1.75vw,1.46rem)/1.45 var(--ui);letter-spacing:-.025em;margin:13px 0 8px;text-wrap:pretty}
+.pxStory summary{width:max-content}
+.pxLinks{gap:22px;margin-top:16px}
+.pxLinks a,.pxLinks button{font-size:.88rem;font-weight:600;color:var(--red)}
+.pxPosition{display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.pxBand{align-items:baseline;gap:11px}
+.pxBand strong{font-size:1.92rem;line-height:1.2;letter-spacing:-.035em}
+.pxBand span{font-weight:550;color:#237a6b;font-size:.8rem}
+.pxSegments{gap:5px}
+.pxSegments i{background:#ebeff4;height:11px;flex:1;border-radius:3px}
+.pxSegments .pxBase{background:var(--orange)}.pxSegments .pxLimit{background:#ffc299}
+.pxPosition summary{justify-content:space-between;color:#384456;font-size:.91rem}
+.pxPosition summary svg{flex:none}
+.pxFold{margin:0;padding:0 22px;scroll-margin-top:96px}
+.pxFold>summary{font-size:1rem;font-weight:610;color:var(--ink);min-height:56px}
+.pxFold>summary svg{margin-left:auto;color:var(--dim)}
+.pxFold>summary small{font-weight:400;font-size:.81rem}
+.pxFold[open]{padding-bottom:20px}
+.pxMore{margin:5px 0;padding:0;border:0}
+.pxMore summary{color:var(--dim);line-height:2;font-size:.85rem}
+.pxPage #signals{order:1}
+.pxPage #breadth,.pxPage #scores{order:2}
+/* Sections and detail pages */
+.pxMeta:not(.pxHome){justify-content:flex-end;padding:13px 0}
+.pxMeta:not(.pxHome) span{display:none}
+.magazineMain :is(.rubric,.tracktitle,.presshead){border:none;margin:0 0 12px;padding:4px 0;gap:12px}
+.magazineMain :is(.rubric h2,.tracktitle h2,.issueTitle h2,.presshead h2){font:670 1.21rem/1.4 var(--ui);letter-spacing:-.03em}
+.magazineMain .presshead h2,.winTrack>.rubric h2{font-size:1.45rem}
+.magazineMain :is(.rubric,.tracktitle,.issueTitle) h2 i,.rankRow:not([open]) .rankNote,.amBrief>.rubric{display:none}
+.magazineMain :is(.readval,.rankNum,.rankScore,.forecast,.rankName,.plate b,.signature span,.winTrack,.winTrack b,.winTrack strong,.folio h3,.presshead small b,.record,.projection h2,.ruleHead,.statline b,.rankName small,.rvTop h2,.planTop h1,.casehead button,.tradeName small,.scoreTotal strong,.rise,.fall,.gain,.loss,.pf h1,.pf h2,.pf h3,.axisRow){font-family:var(--ui);font-style:normal}
+.magazineMain :is(.deskCard,.decisions,.column,.casebody,.reader,.issueTitle article,.cluster,.planTop,.pickList,.wire a,.pfPanel,.pfIntro,.pfGate,.pfStock,.pfRecord,.rvTop,.rvPlans,.rvFollow,.rvNext,.ledger,.rvRoles){border-color:var(--line);background-color:white;border-radius:var(--radius)}
+.magazineMain .deskPair{gap:18px}
+.magazineMain .deskCard h3{font-size:1rem}
+.deskCard h3 svg,.deskCard.alerts svg{color:var(--orange)}
+.magazineMain :is(.deskCard,.projection,.proof,.pickBody,.clusterhead,.casehead button,.axisRow,.scoreTotal,.trial,.tradeTerms,.rvTop>div:first-child,.rankRow[open]>summary,.dailySheet,.amBrief,.conditions p,.ruleBook,.expanded,.clusterbody,.scenarios,.rvNext>div,.scoreKey>div,.tradeRow[open] summary,.check,.scoreFoot){background:#fff;border-color:var(--line);color:var(--ink)}
+.magazineMain :is(.projection,.casebody,.cluster,.planTop,.pickList,.rvTop,.rvNext,.column,.deskCard,.reader,.winLinks,.rvRoles){overflow:hidden}
+.magazineMain :is(.pf,.synthesis,.tracker,.marketdesk,.tradePage,.winTrack,.newsroom,.bylines,.reader){--serif:var(--ui)}
+.magazineMain .projection{border-radius:18px;border:0;background:linear-gradient(110deg,#ffeadb,#fff9f5);padding:20px 24px}
+.magazineMain .projection h2,.magazineMain .projection p{color:var(--ink)}
+.magazineMain .projection span,.magazineMain .projection .fastlane{color:#bb4c1b}
+.projection .pxMore{flex-basis:100%;margin:0}
+.magazineMain :is(.sections,.stages,.groupmenu,.casehead,.winLinks,.bookSwitch,.pfTabs){border:0;gap:6px;margin:8px 0 15px}
+.magazineMain :is(.sections,.stages,.groupmenu,.casehead,.bookSwitch,.pfTabs) button,.magazineMain .winLinks a{border:1px solid transparent;border-radius:10px;padding:8px 14px;font:550 .9rem/1.55 var(--ui);color:#536177;margin:0}
+.magazineMain :is(.sections,.stages,.casehead,.bookSwitch,.pfTabs) button[aria-pressed=true],.magazineMain .winLinks a[aria-current],.rv .rvBar button[aria-pressed=true]{background:var(--ink);color:white;border-color:transparent}
+.magazineMain .sections button[aria-pressed=true] span,.magazineMain .casehead button[aria-pressed=true] small,.magazineMain .stages button[aria-pressed=true] span{color:#e5ebf4;background:transparent}
+.magazineMain .groupmenu button[aria-pressed=true]{color:var(--red);background:var(--soft)}
+.magazineMain .forecast{grid-template-columns:1.25fr 1.2fr .8fr 1fr 16px}
+.magazineMain .forecast:hover,.magazineMain .rankRow:hover>summary,.magazineMain .tradeRow>summary:hover,.magazineMain .axisRow:hover{background:#f7f9fc}
+.magazineMain .clusterhead,.magazineMain .scoreTotal{border-bottom:1px solid var(--line)}
+.magazineMain .scoreTotal :is(b,strong,small,span){color:var(--ink)}
+.magazineMain :is(.synthesis,.tracker,.winTrack,.pf){padding-top:0}
+.magazineMain .planTop{padding:22px 26px;gap:36px;margin-bottom:20px;align-items:center}
+.magazineMain .planTop h1{font-size:1.55rem}
+.dailyLog{padding:0;border:0}
+.magazineMain .dailyLog>p{display:none}
+.magazineMain .pickList h3{font-size:1rem;background:#fff;color:var(--ink);border-bottom:1px solid var(--line);padding:15px 20px}
+.magazineMain .pickList h3 small{color:var(--dim)}
+.magazineMain .rankRow summary{padding:14px 18px;gap:10px}
+.magazineMain .rankScore{font-size:1.04rem}
+.pxMeter{width:100%;height:4px;background:#edf0f6;display:block;margin-top:6px;border-radius:4px}
+.pxMeter i{background:var(--orange);height:100%;display:block;border-radius:4px}
+.magazineMain .rankStatus{font-size:.8rem;background:var(--soft);border-radius:7px;color:var(--red);padding:4px}
+.magazineMain .rankNum{font-size:.85rem;color:#8b95a4;font-weight:600}
+.tradePage .tradeSheet{padding:0 20px;background:white;border:1px solid var(--line);border-radius:18px;margin-bottom:18px}
+.magazineMain :is(.mainlead,.sublead){padding:16px;border:1px solid var(--line)}
+.magazineMain .headlines{gap:16px;border:0;padding-bottom:16px}
+.magazineMain .plate{border-radius:13px}
+.magazineMain .wire{gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.magazineMain .wire>a{padding:13px 18px}
+.magazineMain .wire h3,.magazineMain .sublead h3{font-size:1.04rem}
+.magazineMain .wire .credit{margin-top:0}
+.magazineMain :is(.wire a,.mainlead,.sublead):hover{border-color:#ffb88e}
+.magazineMain .search{background:white;border:1px solid var(--line);border-radius:12px;padding:4px 12px}
+.magazineMain .column .signature{min-height:106px;background:#ffe9db;border:0;color:#973b17;isolation:isolate}
+.magazineMain .ink1 .signature{color:#166456;background:#def6ec}
+.magazineMain .ink2 .signature{color:#36487d;background:#e4ecff}
+.magazineMain .signature>div,.magazineMain .signature span{color:inherit}
+.magazineMain .signature svg:first-child{stroke:currentColor;opacity:.38}
+.magazineMain .signature:before{display:none}
+.magazineMain .rvTop>div:first-child{background:linear-gradient(120deg,#fff1e7,#fff);border:0}
+.rvTop h2{font-size:1.35rem}
+.magazineMain :is(.rvPlans,.rvNext,.rvRoles,.rvFollow){margin:14px 0;padding:16px 22px}
+.magazineMain .rvNext>div{padding:6px}
+.magazineMain .rvMore,.magazineMain .rvRoles summary:hover{background:#f4f7fa}
+.magazineMain .rvRoles>details,.magazineMain .rvHeading{border-color:var(--line)}
+.magazineMain :is(.pfGate,.pfIntro,.pfPanel,.pfStock,.pfRecord){border:1px solid var(--line)}
+.pf .pfGate{margin-top:9vh}
+.pf .pfEmblem{background:var(--soft);border:none;color:var(--orange)}
+.pf :is(button,input,select){border-radius:10px;border-color:#dde2eb;background:white}
+.pf button.pfPrimary{background:#ec5b1c;color:white;border-color:transparent;font-weight:600}
+.pf button.pfPrimary:hover:enabled{background:#ce450b;color:white}
+.pf .pfStock,.pf .pfRecord{padding:18px 22px;margin:12px 0}
+.pf .pfTotals{background:var(--ink);border-radius:18px;padding:24px;color:#fff;border:none}
+.pf .pfTotals small{color:#c6cfdf}
+.pfTotals .pfUp{color:#ff9c6b}.pfTotals .pfDown{color:#5bddbe}
+.pf .pfResearch,.pf .pfHint,.pf .pfBrief,.pf .pfAnswer{border:none;border-radius:14px;background:#f4f6fb}
+.pf .pfAnswer{background:#fff5ec}
+.pf .pfCompare{border:0;box-shadow:none}
+.pf .pfFoot button{background:transparent}
+body>footer.wrap{border-color:var(--line)}
+@media(max-width:1100px){
+ .pxMast .header{min-height:64px}
+ .pxMast nav:has(a:nth-child(6)){gap:18px}
+ .pxMast nav:has(a:nth-child(6)) a{font-size:.88rem;height:64px}
+ .pxMast .header:has(nav a:nth-child(6)) .archiveButton span{display:none}
+ .pxMast .archiveButton svg:last-child{display:none}
+ .pxMast .archiveButton{width:38px;padding:0;justify-content:center}
+ .pxMast .pxBrand{font-size:21px;gap:7px}
+ .pxRange button{padding-inline:8px}
+ .pxCard{padding:19px}
+ .pxGrid{grid-template-columns:minmax(0,1fr) 306px;gap:14px}
+ .pxLegend{gap:14px}
+ .pxLegend details{margin:0}
+ .pxStory{grid-template-columns:128px 1fr;padding:16px;gap:14px}
+ .pxMini i{width:7px}
+ .pxStory h1{font-size:1.15rem}
+ .pxHead{flex-wrap:wrap}
+ .pxInstrument small{display:none}
+}
+@media(max-width:900px){
+ .pxMast .header{display:grid;grid-template-columns:1fr auto;grid-template-rows:54px 42px;gap:0}
+ .pxMast .pxBrand{grid-area:1/1;justify-self:start}
+ .pxBrand svg{width:30px}
+ .pxMast .pxTools{grid-area:1/2;justify-self:end}
+ .pxMast nav:has(a:nth-child(6)),.pxMast nav{grid-area:2/1/3/3;width:100%;gap:0;justify-content:space-between}
+ .pxMast nav:has(a:nth-child(6)) a,.pxMast nav a{font-size:clamp(.68rem,3.22vw,.94rem);height:42px}
+ .pxMast .header:has(nav a:nth-child(6)) .archiveButton span,.pxMast .archiveButton svg:last-child{display:inline}
+ .pxMast .archiveButton{width:auto;padding:0 9px}
+ .pxMast .jumpMenu summary,.pxMast .archiveButton{min-height:33px;font-size:.78rem}
+ .pxMast .jumpMenu summary{width:33px}
+ .pxMast .jumpMenu>div{top:46px}
+ .pxGrid{grid-template-columns:minmax(0,1fr) 280px}
+ .pxVolume strong{font-size:1.1rem}
+ .pxMini{display:none}
+ .pxLegend{font-size:.77rem;gap:10px}
+ .pxLegend>span{gap:4px}
+ .pxLegend details{display:none}
+ .pxPosition{gap:11px}
+ .pxTopic span{display:none}
+ .pxStory{grid-template-columns:112px 1fr}
+ .pxStory h1{font-size:1.04rem}
+ .pxStory .pxLinks{gap:14px;margin-top:10px}
+ .pxLinks a,.pxLinks button{font-size:.8rem}
+ :root{--scroll-room:110px}
+}
+@media(max-width:760px){
+ :root{--radius:16px}
+ .wrap,.pxTape.nameplate .ribbon{width:93%}
+ .pxTape.nameplate{--tape-h:34px}
+ .pxTape .exchange .tick,.pxTape .exchange b,.pxTape .exchange strong{font-size:.735rem}
+ .pxTape.nameplate .tapeActions{opacity:1}
+ .pxMeta{padding:13px 1px 11px;justify-content:space-between;gap:6px}
+ .pxMeta span{font-size:1.13rem}.pxMeta small{font-size:.72rem}
+ .pxGrid{display:flex;flex-direction:column;gap:12px}
+ .pxPage{gap:12px}
+ .pxCard{padding:16px}
+ .pxIndex .pxHead{position:relative}
+ .pxSelect{font-size:1rem}
+ .pxInstrument small{display:inline}
+ .pxGraph text{font-size:10px}
+ .pxHead .pxRange{order:2;flex-basis:100%;justify-content:space-between;padding:3px}
+ .pxRange button{flex:1;font-size:.765rem;padding-inline:4px}
+ .pxValue{order:-1;margin:0 0 10px;justify-content:flex-end}
+ .pxValue strong{font-size:1.47rem}
+ .pxValue small{display:none}
+ .pxIndex{position:relative;gap:0}
+ .pxIndex .pxInstrument{position:absolute;left:0;top:-39px;height:29px}
+ .pxGraph{margin:10px 0 0}
+ .pxLegend{justify-content:space-between;gap:8px;margin-top:14px}
+ .pxIndex .pxLegend details{display:block;margin-left:auto}
+ .pxIndex .pxLegend summary{font-size:.69rem}
+ .pxVital{display:grid;grid-template-columns:40% minmax(0,1fr);column-gap:16px;row-gap:11px;align-items:center}
+ .pxVital>.pxFlex{grid-column:1/-1}
+ .pxGauge{grid-area:2/1/4/2;width:100%;max-width:212px}
+ .pxGauge strong{font-size:clamp(1rem,5vw,1.75rem)}
+ .pxGauge div{line-height:1;bottom:0;gap:4px}
+ .pxGauge span{font-size:.75rem}
+ .pxRangeBar{padding:0;border:none}
+ .pxRangeBar b{font-size:.83rem}
+ .pxRangeBar span{font-size:.72rem}
+ .pxSplit{height:6px;margin-top:5px}
+ .pxVolume strong{font-size:.96rem;margin-right:4px}
+ .pxVolume em{font-size:.68rem}
+ .pxVolume small{font-size:.72rem;margin:0}
+ .pxCard h2,.pxTopic{font-size:.93rem}
+ .pxStory{display:grid;grid-template-columns:31% minmax(0,1fr);padding:13px}
+ .pxStory h1{font-size:1rem;margin:6px 0}
+ .pxStory .pxLinks{margin-top:8px}
+ .pxPosition{display:grid;grid-template-columns:auto 1fr;align-items:center}
+ .pxPosition .pxFlex,.pxPosition details{grid-column:1/-1}
+ .pxBand strong{font-size:1.2rem}.pxBand span{font-size:.74rem}
+ .pxSegments{gap:3px}.pxSegments i{height:8px}
+ .pxFold{padding:0 14px;scroll-margin-top:110px}
+ .pxFold>summary{font-size:.93rem;min-height:46px}
+ .pxFold>summary small{font-size:.74rem}
+ .magazineMain .deskPair{gap:10px}
+ .magazineMain :is(.rubric,.tracktitle,.presshead){margin-bottom:8px;flex-wrap:wrap}
+ .magazineMain :is(.rubric h2,.tracktitle h2,.issueTitle h2,.presshead h2){font-size:1.1rem}
+ .magazineMain :is(.sections,.stages,.groupmenu,.casehead,.bookSwitch,.pfTabs) button,.magazineMain .winLinks a{font-size:.8rem;padding:7px 9px}
+ .magazineMain .pfTabs{justify-content:space-between;gap:0}
+ .magazineMain .pfTabs button{padding:7px 6px}
+ .magazineMain .forecast{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 18px;gap:6px}
+ .magazineMain :is(.planTop,.projection,.rvTop>div,.rvNext,.rvRoles,.rvPlans,.rvFollow,.pfStock,.pfRecord,.pfTotals){padding:15px}
+ .magazineMain .wire{grid-template-columns:minmax(0,1fr);gap:10px}
+ .magazineMain .rankRow summary{padding:12px 10px;gap:6px}
+ .magazineMain .rankRow .rankStatus{font-size:.73rem;padding-inline:2px}
+ .magazineMain .pickLists{gap:12px}
+ .magazineMain .planTop{gap:12px}
+ .magazineMain .planTop h1,.magazineMain .projection h2,.magazineMain .rvTop h2{font-size:1.18rem}
+ .magazineMain .presshead .search{width:100%}
+ .magazineMain :is(.winLinks,.casehead){gap:4px}
+ .magazineMain .winLinks a{padding:9px 2px}
+ .magazineMain .headlines{grid-template-columns:minmax(0,1fr);gap:10px}
+ .magazineMain .headlines>a{display:flex;gap:12px;align-items:center}
+ .headlines a>div:last-child{flex:1}
+ .magazineMain .headlines h3{font-size:.96rem;margin:0}
+ .magazineMain .headlines .plate{width:32%;height:95px;min-height:0;flex:none}
+ .magazineMain .headlines .plate b{font-size:1rem}
+ .headlines .plate>div{width:87%}
+ .headlines .plate>div span{font-size:.65rem}
+ .headlines .plate svg{opacity:.32}
+}
+@media(max-width:440px){
+ .pxInstrument small{display:none}
+ .pxIndex .pxLegend details{flex-basis:100%}
+ .pxIndex .pxLegend summary{width:fit-content;margin-left:auto}
+ .pxLegend .pxSelect{font-size:.75rem}
+ .pxLegend i{width:12px}
+ .pxMast .pxTools{gap:5px}
+ .pxMast .header:has(nav a:nth-child(6)) .archiveButton{gap:5px}
+}
+@media(max-width:359px){
+ .pxMast .pxBrand{font-size:18px;gap:4px}
+ .pxMast .archiveButton svg:last-child{display:none}
+ .pxCard{padding:13px}
+ .pxStory{gap:10px;grid-template-columns:26% 1fr}
+ .pxStory h1{font-size:.91rem}
+ .pxValue strong{font-size:1.27rem}
+ .pxValue b{font-size:.83rem;padding:4px}
+ .pxGauge strong{font-size:1rem}
+ .pxLegend{gap:4px;font-size:.72rem}
+}
+@media(prefers-reduced-motion:reduce){.pxStory .magButton:hover img{transform:none}}
+.pxAllocation{margin:14px 0 0}
+.pxAllocation>div{display:flex;gap:2px;height:9px;overflow:hidden;border-radius:6px;background:#dfe5ed;margin-bottom:7px}
+.pxSweep{border-top:1px solid var(--line);padding-top:15px}
+.pxSweep svg{width:100%;max-height:225px;display:block}
+.pf .pxSweep input{width:100%;height:18px;padding:0;accent-color:var(--orange);cursor:ew-resize}
+.pxSweep .pxLegend{justify-content:center}
+.pxToolSpacer{width:38px}
+.pxPage .pxDash,.pxSweep .pxDash{border-radius:0;border-top:2px dashed #8d9aaf}
+.pxLegend .pxDash{width:22px}
+.magazineMain .presshead h2:before{display:none}
+.magazineMain .newsroom .wire{display:grid}
+.magazineMain .newsroom .wire a{display:block;padding:16px 20px}
+.magazineMain .newsroom .wire .credit{margin-bottom:8px}
+.magazineMain .newsroom .wire .credit span{flex-basis:auto}
+.magazineMain .newsroom .wire h3{font-size:1rem}
+.magazineMain .headlines .plate>div{color:white}
+.magazineMain .stages,.magazineMain .casehead{flex-wrap:wrap}
+.magazineMain .casehead button{flex-direction:column;gap:0;align-items:center;white-space:nowrap}
+.magazineMain .bookSwitch button:not([aria-pressed=true]){background:#e8edf3}
+.magazineMain .metrics button,.magazineMain .related,.magazineMain .folio aside,.magazineMain .consequence,.magazineMain .issueTitle .delta{background:#f3f6fa;border-radius:10px;border:0}
+.magazineMain .dailyLog>p{display:block}
+.magazineMain .plate{isolation:isolate}
+.magazineMain .rvTop details .rvSeries i,.magazineMain .dailySheet,.magazineMain .tradeSheet,.magazineMain .dayStrip div{border-color:var(--line)}
+.magazineMain .dayStrip div:last-child{border-color:var(--orange)}
+.magazineMain .column .folio>a{border-color:var(--line)}
+.magazineMain .pfResearch summary{min-height:28px}
+.magazineMain .pfResearch[open]{background:#fff4ed}
+@media(min-width:761px){
+ .magazineMain .headlines{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .magazineMain .headlines .mainlead{grid-row:auto}
+ .magazineMain .headlines .mainlead h3,.magazineMain .headlines .sublead h3{font-size:1.1rem}
+ .magazineMain .headlines .plate{height:150px;min-height:0}
+ .magazineMain .headlines .plate b{font-size:clamp(1.25rem,8cqw,2.25rem)}
+ .magazineMain .headlines .plate>div span{font-size:.82rem}
+}
+@media(max-width:900px){
+ .pxToolSpacer{display:none}
+ .magazineMain .pxLegend details{display:block}
+ .magazineMain .casehead button{padding-inline:5px;white-space:normal}
+ .magazineMain .pxLegend summary{font-size:.72rem}
+ .magazineMain .pxLegend details{margin-left:auto}
+}
+@media(max-width:760px){
+ .magazineMain .stages{justify-content:flex-start}
+ .magazineMain .stages button{padding:6px}
+ .magazineMain .tracker .tracktitle{flex-wrap:wrap}
+ .magazineMain .tracker .tracktitle select{max-width:45%}
+ .magazineMain .casehead button{padding:6px 0}
+ .magazineMain .pxLegend details{flex-basis:100%}
+ .magazineMain .pxLegend summary{width:fit-content;margin-left:auto}
+ .magazineMain .pxLegend i{width:14px}
+ .magazineMain .pxLegend{font-size:.72rem}
+ .pxSweep .pxLegend{gap:14px}
+}
+@media(max-width:600px){
+ .pxSweep>.pxFlex:first-child{display:grid;gap:3px;margin-bottom:7px}
+ .pxSweep>.pxFlex h3{font-size:1rem}
+ .pxSweep svg{height:105px}
+ .pxSweep .pxLegend{justify-content:space-between;gap:4px}
+ .pf .pxSweep input{border:none}
+}
