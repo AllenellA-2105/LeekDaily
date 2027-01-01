@@ -1450,3 +1450,120 @@ figure.leadPlot{height:auto;background:transparent;overflow:visible;margin:0}
  .rvSeries strong{grid-row:1;grid-column:2}
  .rvFollow summary{font-size:.82rem}
 }
+
+/* Account pages share the daily's paper, typography and market colours. */
+.mast nav:has(a:nth-child(6)){gap:clamp(19px,2.2vw,34px)}
+@media(min-width:761px) and (max-width:1050px){
+ .mast nav:has(a:nth-child(6)){gap:16px}
+ .mast nav:has(a:nth-child(6)) a{font-size:.86rem}
+ .mast .header:has(nav a:nth-child(6)) .archiveButton span,.mast .header:has(nav a:nth-child(6)) .jumpMenu span{display:none}
+ .mast .header:has(nav a:nth-child(6)):has(.jumpMenu) .editionTag{margin-right:38px}
+ .mast nav:has(a:nth-child(6)) a[aria-current=page]:before{left:-10px;width:5px;height:5px}
+}
+@media(max-width:760px){
+ .mast nav:has(a:nth-child(6)){gap:0}
+ .mast nav:has(a:nth-child(6)) a{padding:0;font-size:clamp(.68rem,3.23vw,.92rem)}
+ .mast nav:has(a:nth-child(6)) a[aria-current=page]:before{left:10%;top:auto;bottom:0;height:3px;width:80%;transform:none}
+}
+.pf{min-height:56vh;padding:12px 0 38px;color:var(--ink);overflow-wrap:anywhere}
+.pfBody{scroll-margin-top:85px}
+.pf h1,.pf h2,.pf h3{font-family:var(--serif);color:var(--ink)}
+.pf h1{font-size:clamp(1.52rem,3vw,2.1rem)}
+.pf h2{font-size:1.3rem}
+.pf h3{font-size:1.11rem}
+.pf p{margin:8px 0;line-height:1.75;color:var(--text)}
+.pf small,.pfPrivacy{display:block;font-size:.84rem;color:var(--dim);line-height:1.65}
+.pf button{display:inline-flex;gap:6px;align-items:center;justify-content:center;font-size:.91rem;color:var(--ink);min-height:40px;padding:6px 12px;border:1px solid #cbc5b6;border-radius:6px;background:#fffdf8;white-space:nowrap}
+.pf button:hover:enabled{border-color:var(--red);color:var(--red)}
+.pf button.pfPrimary{color:white;background:var(--ink);border-color:var(--ink)}
+.pf button.pfPrimary:hover:enabled{color:white;background:var(--red)}
+.pf button:disabled{opacity:.6}
+.pf label{display:grid;min-width:0;gap:6px;color:var(--dim);font-size:.89rem}
+.pf input,.pf select{display:block;width:100%;min-width:0;max-width:100%;height:44px;border:1px solid #cac7bd;border-radius:5px;padding:0 10px;color:var(--ink);background:#fff;font-size:1rem}
+.pf input[type=file]{padding:8px;font-size:.84rem}
+.pf input:focus,.pf select:focus{outline:2px solid var(--brass);outline-offset:1px}
+.pf [role=alert]{padding:10px 14px;background:#ffefeb;color:#9c2519;border-left:3px solid var(--red);font-size:.94rem}
+.pfGate{margin:clamp(20px,6vh,82px) auto;max-width:480px;padding:38px 32px 32px;text-align:center;background:#fffdf7;border-block:3px double #928361;box-shadow:0 8px 20px #241d0b09}
+.pfEmblem{margin:0 auto 15px;border:1px solid #c7b78f;color:#885c20;width:54px;height:54px;display:grid;place-items:center;border-radius:50%;background:#fcf6e7}
+.pfGate p{color:var(--dim);font-size:.95rem}
+.pfGate form{display:flex;gap:10px;margin:24px 0 18px}
+.pfGate input{letter-spacing:.18em}
+.pfGate button{padding-inline:21px}
+.pfGate small{font-size:.8rem}
+.pfLine,.pfActions,.pfTabs,.pfResearch summary,.pfPrivacy{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pfLine{justify-content:space-between}
+.pfTop{margin:4px 0 18px}
+.pfTop h1{max-width:100%}
+.pfTotals{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:15px;padding:24px 0 17px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+.pfTotals strong,.pfAnswer strong{display:block;font-size:clamp(1.28rem,2.5vw,1.92rem);line-height:1.45;letter-spacing:-.03em;font-weight:620}
+.pfUp{color:var(--red)}.pfDown{color:var(--green)}
+.pfPanel,.pfIntro{background:#fffdf8;padding:22px 26px;margin:16px 0;border:1px solid var(--line)}
+.pfIntro{text-align:center;padding:40px 15px;color:var(--brass)}
+.pfIntro button{margin-top:12px}
+.pfPanel p,.pfIntro p{font-size:.94rem;color:var(--dim)}
+.pfPanel>.pfActions{margin-top:16px}
+.pfForm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:16px;align-items:end;margin:17px 0 6px}
+.pfForm>button{min-height:44px;justify-self:start;padding-inline:20px}
+.pfForm>div{min-width:0}
+.pfEditor{border-top:3px solid var(--brass)}
+.pfEditor .pfForm{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pfWide{grid-column:1/-1}
+.pfEnd{margin-top:20px}
+.pfFoot{padding:9px 0}
+.pfTabs{border-bottom:1px solid var(--ink);gap:30px;margin:16px 0 6px}
+.pfTabs button,.pfFoot button{border:0;background:none;padding:10px 0;border-radius:0;font-weight:600}
+.pfTabs button{border-bottom:3px solid transparent;font-size:1rem}
+.pfTabs button[aria-pressed=true]{border-color:var(--red);color:var(--red)}
+.pfFoot button{color:var(--red)}
+.pfStock{padding:20px 0;border-top:1px solid var(--line)}
+.pfStockGrid{display:grid;grid-template-columns:1.15fr 1.2fr 1.2fr .9fr .85fr;gap:14px}
+.pfStock .pfActions{margin:14px 0}
+.pfStockGrid b{font-size:1.05rem;font-weight:600}
+.pfResearch,.pfBrief,.pfHint{background:#f0ede4;padding:14px 18px;border-left:3px solid var(--brass);font-size:.95rem}
+.pfResearch summary{color:var(--ink);font-weight:600;justify-content:space-between}
+.pfResearch[open] svg{transform:rotate(180deg)}
+.pfBrief{margin:16px 0;background:#eeefed;border-color:var(--ink)}
+.pfBrief a{color:var(--red);text-decoration:underline}
+.pfRecord{display:grid;grid-template-columns:1.4fr 1fr auto;gap:10px 20px;align-items:center;padding:19px 0;border-bottom:1px solid var(--line)}
+.pfRecord p{margin:0;font-size:.93rem}
+.pfRecord h3 small{display:inline}
+.pfCompare{display:grid;grid-template-columns:1fr 1fr;gap:20px 35px;margin-top:25px}
+.pfCompare label{margin:12px 0}
+.pfAnswer{padding:16px 20px;background:#f4f2ea}
+.pfAnswer strong{font-size:2rem}
+.pfAnswer .pfLine{border-top:1px solid #d8d4c7;padding:6px 0;font-size:.94rem}
+.pfPrivacy{margin-top:26px;border-top:1px solid var(--line);padding-top:15px;flex-wrap:nowrap;align-items:flex-start}
+.pfPrivacy svg{flex:none;margin-top:2px}
+@media(max-width:900px){
+ .pfEditor .pfForm{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pfStockGrid{grid-template-columns:1fr 1fr 1fr}
+ .pfRecord{grid-template-columns:1.2fr 1fr}
+ .pfRecord .pfActions{grid-column:1/-1}
+}
+@media(max-width:760px){
+ .pfBody{scroll-margin-top:104px}
+ .pfGate{padding:28px 16px;margin:20px auto}
+ .pfGate button{padding-inline:14px}
+ .pfGate p{font-size:.87rem}
+ .pfTotals,.pfStockGrid{grid-template-columns:1fr 1fr;gap:13px 10px}
+ .pfStockGrid>div:first-child{grid-column:1/-1}
+ .pfTabs{gap:0;justify-content:space-between}
+ .pfTabs button{font-size:clamp(.8rem,3.5vw,.96rem)}
+ .pfPanel,.pfResearch,.pfBrief,.pfAnswer{padding:16px 13px}
+ .pfPanel p,.pfIntro p,.pfRecord p{font-size:.91rem}
+ .pfTop h1{font-size:1.35rem}
+ .pfTotals strong{font-size:clamp(1.15rem,4.8vw,1.6rem)}
+ .pf small,.pfPrivacy{font-size:.78rem}
+ .pfStockGrid b{font-size:.96rem}
+ .pfCompare{grid-template-columns:minmax(0,1fr);gap:18px}
+ .pfActions{gap:7px}
+ .pf button:not(.pfTabs button){font-size:.88rem}
+ .pfRecord{grid-template-columns:1fr}
+ .pfRecord>div:nth-child(2){display:flex;align-items:center;gap:8px}
+}
+@media(max-width:540px){
+ .pfEditor .pfForm{grid-template-columns:1fr 1fr;gap:12px 9px}
+ .pfEditor .pfForm>label:nth-child(1),.pfEditor .pfForm>label:nth-child(2),.pfEditor .pfForm>label:has(select){grid-column:1/-1}
+}
+.pf .pfNote{font-size:.94rem;margin:12px 0}.pfNote small{display:inline-block;margin-left:8px}
+.pf label:focus-within{outline:0}
